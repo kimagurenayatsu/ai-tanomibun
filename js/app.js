@@ -129,6 +129,7 @@ function home() {
       el('ul', { class: 'rows' }, CATS.map(c => row(c.name, c.desc, () => c.id === 'free' ? start('free') : go({ s: 'cat', c: c.id }), null, icon(c))))),
     el('p', { class: 'note' }, '無料、登録なし。書いた内容はどこにも送らず、画面を閉じると消えます。使われた回数や、どのサイトから来たかだけを、個人がわからない形で数えています。'),
     el('p', { class: 'note' }, 'AIがはじめての人は、', el('a', { href: 'https://kimagurenayatsu.github.io/hajimete-ai/', target: '_blank', rel: 'noopener' }, 'はじめてのAI'), 'で安全な使い方から学べます。'),
+    el('p', { class: 'to-box' }, el('a', { href: 'https://kimagurenayatsu.github.io/ai-dougubako/' }, 'ほかのAIの道具を見る（AI道具箱）')),
     el('div', { class: 'foot bare' }, cueBtn)
   ];
 }
