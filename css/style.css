@@ -78,7 +78,7 @@ textarea { resize: vertical; line-height: 1.7; }
 
 .order-text { white-space: pre-wrap; font-size: 16px; line-height: 1.85; margin-top: 10px; }
 .order-text:not(.locked) { -webkit-user-select: text; user-select: text; }
-.fix h2, .checks h2, .after h2 { font-size: 18px; color: var(--navy); margin-bottom: 8px; }
+.fix h2, .checks h2, .after h2, .share h2 { font-size: 18px; color: var(--navy); margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { min-height: 44px; display: inline-flex; align-items: center; background: #fff; border: 1.5px solid var(--navy); border-radius: 8px; padding: 6px 14px; font-size: 15px; font-weight: 700; color: var(--navy); text-decoration: none; text-align: left; line-height: 1.4; }
 .checks h1 { font-size: 23px; color: var(--navy); margin-bottom: 12px; }
@@ -146,3 +146,6 @@ dialog h2 { font-size: 21px; color: var(--navy); margin-bottom: 8px; }
 .fix { padding-bottom: 8px; }
 .opts.many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .many .opt { padding: 8px 12px; gap: 10px; font-size: 16px; }
+
+.share { margin-top: 28px; }
+.share .btn { width: 100%; }

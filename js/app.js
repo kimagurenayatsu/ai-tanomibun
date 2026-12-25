@@ -345,8 +345,19 @@ function slip() {
     foot(backBtn(), btn)
   ];
 }
+// 紹介用の文。書いた内容も、アドレスの計測用の目印（?ref=x など）も入れない
+const SHARE_TEXT = 'AIへの頼み文が、質問に答えるだけで作れた！\nhttps://kimagurenayatsu.github.io/ai-tanomibun/\n#頼み文メーカー';
+async function share(msg) {
+  msg.textContent = '';
+  if (navigator.share) {
+    try { await navigator.share({ text: SHARE_TEXT }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; /* 共有できないときは、下のコピーにする */ }
+  }
+  msg.textContent = await copy(SHARE_TEXT) ? '紹介文をコピーしました。SNSやメッセージに貼ってください。' : '共有できませんでした。';
+}
 function done() {
   const say = el('p', { class: 'hint', role: 'status' });
+  const shareMsg = el('p', { class: 'hint', role: 'status' });
   return [
     el('section', { class: 'paper fin' },
       el('div', { class: 'stamp', 'aria-hidden': 'true' }, 'コピー済'),
@@ -361,6 +372,10 @@ function done() {
         app.querySelectorAll('.say').forEach(x => x.classList.remove('ok')); if (ok) b.classList.add('ok');
         say.textContent = ok ? `「${f}」をコピーしました。` : 'コピーできませんでした。文字を長押しして選んでください。';
       } } }, f)))), say),
+    el('section', { class: 'share' },
+      el('h2', {}, 'このページを紹介する'),
+      el('p', { class: 'hint' }, 'あなたが書いた内容は入りません。'),
+      el('button', { class: 'btn', type: 'button', on: { click: () => share(shareMsg) } }, 'SNSや友だちに紹介する'), shareMsg),
     foot(backBtn(), el('button', { class: 'btn main', type: 'button', on: { click: () => dlg.showModal() } }, '別のことを頼む'))
   ];
 }
