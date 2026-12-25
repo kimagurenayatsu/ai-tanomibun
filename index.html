@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIへの頼み文メーカー</title>
+  <meta name="description" content="質問に答えるだけで、ChatGPTやGeminiなどのAIにそのまま貼れる頼み文（プロンプト）が作れる無料ツール。就活、仕事、くらしの22種類。登録なし。">
+  <link rel="canonical" href="https://kimagurenayatsu.github.io/ai-tanomibun/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kimagurenayatsu.github.io/ai-tanomibun/">
+  <meta property="og:title" content="AIへの頼み文メーカー">
+  <meta property="og:description" content="質問に答えるだけで、AIにそのまま貼れる頼み文ができる無料ツール。就活、仕事、くらしの22種類。登録なし。">
+  <meta property="og:image" content="https://kimagurenayatsu.github.io/ai-tanomibun/images/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIになんて言えばいい？を、選ぶだけで。AIへの頼み文メーカー">
+  <meta property="og:site_name" content="AIへの頼み文メーカー">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <meta name="theme-color" content="#1b2f5b">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <p class="logo">AIへの頼み文メーカー</p>
+      <button id="home" class="home" type="button" hidden>ホーム</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <dialog id="leave" aria-labelledby="leave-t">
+    <h2 id="leave-t">ホームに戻りますか？</h2>
+    <p>ここまで選んだ答えと、書いた内容は消えます。</p>
+    <div class="dlg-btns">
+      <button id="stay" class="btn main" type="button">戻らずに続ける</button>
+      <button id="go-home" class="btn" type="button">ホームに戻る</button>
+    </div>
+  </dialog>
+  <noscript>このページを使うには、JavaScriptをオンにしてください。</noscript>
+  <script src="js/data.js"></script>
+  <script src="js/private.js"></script>
+  <script src="js/count.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
