@@ -26,7 +26,7 @@ mark { background: linear-gradient(transparent 12%, var(--mark) 12% 90%, transpa
 .home { background: transparent; border: 1.5px solid #fff; border-radius: 8px; min-height: 44px; padding: 0 16px; font-size: 15px; font-weight: 700; flex: none; }
 
 main { max-width: 1000px; margin: auto; padding: 20px 16px 0; }
-.s-home, .s-cat, .s-done { max-width: 720px; }
+.s-home, .s-cat, .s-slip, .s-done { max-width: 720px; }
 .s-home { padding-bottom: 40px; }
 .hero { padding: 12px 4px 22px; }
 .hero h1 { font-size: clamp(27px, 7.4vw, 42px); color: var(--navy); }
@@ -82,7 +82,7 @@ textarea { resize: vertical; line-height: 1.7; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { min-height: 44px; display: inline-flex; align-items: center; background: #fff; border: 1.5px solid var(--navy); border-radius: 8px; padding: 6px 14px; font-size: 15px; font-weight: 700; color: var(--navy); text-decoration: none; text-align: left; line-height: 1.4; }
 .checks h1 { font-size: 23px; color: var(--navy); margin-bottom: 12px; }
-.checks ul { border: 2px solid var(--navy); border-radius: 12px; }
+.check-box { border: 2px solid var(--navy); border-radius: 12px; overflow: hidden; }
 .checks label:has(:checked) { background: #fff7c4; }
 .checks.miss label:not(:has(:checked)) { box-shadow: inset 5px 0 0 var(--red); }
 .fix { margin-top: 24px; }
@@ -94,6 +94,21 @@ textarea { resize: vertical; line-height: 1.7; }
 .checks label { display: flex; gap: 12px; align-items: center; min-height: 56px; padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--line); line-height: 1.5; cursor: pointer; }
 .checks li:first-child label { border-radius: 10px 10px 0 0; } .checks li:last-child label { border: 0; border-radius: 0 0 10px 10px; }
 .checks input { width: 26px; height: 26px; flex: none; accent-color: var(--navy); margin: 0; }
+/* チェックは1つずつ。全部付いたら1行に縮む */
+.step-top, .checks-bar { display: none; }
+.step .check-box { background: #fff7c4; }
+.step .step-top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 14px; color: var(--navy); font: 700 16px/1.4 var(--round); }
+.step-back { min-height: 44px; padding: 0 4px; background: none; border: 0; color: #1d4fb8; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+.step li { display: none; }
+.step li.now { display: block; animation: step .3s ease-out; }
+.step li.now label { background: none; border: 0; min-height: 72px; padding-top: 0; }
+@keyframes step { from { opacity: 0; transform: translateX(24px); } }
+.all h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.all .checks-bar { display: flex; width: 100%; min-height: 48px; align-items: center; gap: 10px; padding: 8px 14px; background: #fff7c4; border: 2px solid var(--navy); border-radius: 12px; color: var(--navy); font: 700 16px/1.4 var(--round); text-align: left; }
+.checks-bar::before { content: ""; width: 7px; height: 13px; border: solid var(--navy); border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); margin: 0 4px; flex: none; }
+.checks-bar span { margin-left: auto; font-size: 15px; color: #1d4fb8; text-decoration: underline; text-underline-offset: 3px; }
+.all .check-box { margin-top: 10px; }
+.fold .check-box { display: none; }
 
 .fin { overflow: hidden; }
 .stamp { position: absolute; right: 16px; top: 62px; font: 700 20px/1 var(--round); color: var(--red); border: 3px solid; border-radius: 8px; padding: 9px 10px; transform: rotate(-9deg); animation: stamp .28s ease-out; }
@@ -129,7 +144,7 @@ dialog h2 { font-size: 21px; color: var(--navy); margin-bottom: 8px; }
   .s-cat .foot .btn { flex: 0 0 200px; }
 }
 @media (max-width: 759px) { .fix { margin-top: 20px; } }
-@media (min-width: 760px) { .checks h1 { font-size: 26px; } .split.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+@media (min-width: 760px) { .checks h1 { font-size: 26px; } .split.wide { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 
 .warn.calm { border-color: var(--line); }

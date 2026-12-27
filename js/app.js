@@ -316,6 +316,41 @@ function slip() {
     else { msg.textContent = 'コピーできませんでした。頼み文を長押しして、選んでコピーしてください。'; msg.scrollIntoView({ block: 'center' }); }
   } } });
   const lockNote = el('p', { class: 'hint' });
+  // チェックは1つずつ出す。全部付いたら1行に縮め、押すと開いて見直せる
+  const box = el('section', { class: 'checks' });
+  const ul = el('ul', { id: 'check-list' });
+  const num = el('span', {});
+  const undo = el('button', { class: 'step-back', type: 'button', on: { click: () => {
+    if (busy) return;
+    const i = now() - 1; cur.checks = cur.checks.filter(x => x !== i); sync(); lay(); boxes[i].querySelector('input').focus({ preventScroll: true });
+  } } }, '1つ戻る');
+  const bar = el('button', { class: 'checks-bar', type: 'button', 'aria-controls': 'check-list', on: { click: () => { if (!busy) lay(!box.classList.contains('fold')); } } });
+  let busy = false;      // 続けて押しても、読まないまま次のチェックが付かないようにする
+  const now = () => list.findIndex((c, i) => !cur.checks.includes(i));
+  const lay = fold => {
+    const n = now();
+    box.classList.toggle('step', n >= 0);
+    box.classList.toggle('all', n < 0);
+    box.classList.toggle('fold', n < 0 && fold);
+    boxes.forEach((b, i) => { b.classList.toggle('now', i === n); b.querySelector('input').checked = cur.checks.includes(i); });
+    num.textContent = `${n + 1}/${list.length}`;
+    undo.hidden = n < 1;
+    bar.setAttribute('aria-expanded', String(!fold));
+    bar.replaceChildren(bad >= 0 ? `${list.length}つチェック済み` : '確認できました', el('span', {}, fold ? '見直す' : '閉じる'));
+    if (box.isConnected) cue();
+  };
+  const next = () => {
+    busy = true;
+    setTimeout(() => {   // チェックが付いたのが見えてから進める
+      const n = now(); lay(n < 0);
+      box.classList.remove('miss');
+      if (box.isConnected) {
+        (n < 0 ? bar : boxes[n].querySelector('input')).focus({ preventScroll: true });
+        if (n < 0) scrollTo({ top: 0, behavior: calm() });
+      }
+      setTimeout(() => { busy = false; }, 600);
+    }, 450);
+  };
   const sync = () => {
     const left = list.length - cur.checks.length, open = left === 0 && bad < 0;
     btn.classList.toggle('main', open);
@@ -325,20 +360,21 @@ function slip() {
     lockNote.replaceChildren(el('mark', {}, '黄色'), open ? 'が、あなたの答えが入ったところです。' : 'が、あなたの答えです。文字を選べるのは、チェックの後です。');
   };
   const boxes = list.map((c, i) => {
-    const cb = el('input', { type: 'checkbox', id: 'c' + i, on: { change: () => {
+    const cb = el('input', { type: 'checkbox', id: 'c' + i, on: { click: e => { if (busy) e.preventDefault(); }, change: () => {
       cur.checks = cur.checks.filter(x => x !== i); if (cb.checked) cur.checks.push(i); sync();
+      if (cb.checked) next(); else lay();
     } } });
-    cb.checked = cur.checks.includes(i);
     return el('li', {}, el('label', { for: 'c' + i }, cb, el('span', {}, c)));
   });
-  sync();
+  ul.append(...boxes);
+  sync(); lay(now() < 0);
   return [
     el('div', { class: 'split wide' },
       el('div', {},
-        el('section', { class: 'checks' },
+        (box.append(...[
           el('h1', { 'data-focus': true }, `${list.length}つチェックすると、コピーできます`),
           bad >= 0 ? el('div', { class: 'warn' }, el('p', {}, '頼み文の', el('mark', { class: 'pin' }, 'ピンクの文字'), 'は、個人情報かもしれません。先に確認してください。'), el('button', { class: 'btn main small', type: 'button', on: { click: () => go({ s: 'q', n: bad, edit: 1 }) } }, '確認する')) : null,
-          el('ul', {}, boxes), msg)),
+          bar, el('div', { class: 'check-box' }, el('p', { class: 'step-top' }, num, undo), ul), msg].filter(Boolean)), box)),
       el('section', { class: 'paper order' },
         el('h2', { class: 'paper-h' }, 'できた頼み文'), lockNote, pre)),
     el('section', { class: 'fix' }, el('h2', {}, '答えを直す'),
