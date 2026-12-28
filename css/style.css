@@ -98,6 +98,7 @@ textarea { resize: vertical; line-height: 1.7; }
 .step-top, .checks-bar { display: none; }
 .step .check-box { background: #fff7c4; }
 .step .step-top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 14px; color: var(--navy); font: 700 16px/1.4 var(--round); }
+.left { background: var(--navy); color: #fff; border-radius: 999px; padding: 4px 14px; }
 .step-back { min-height: 44px; padding: 0 4px; background: none; border: 0; color: #1d4fb8; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
 .step li { display: none; }
 .step li.now { display: block; animation: step .3s ease-out; }

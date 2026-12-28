@@ -39,19 +39,22 @@ function build() {
   const it = item(), qs = it.q, out = [];
   const add = (t, f, i) => out.push({ t, f: !!f, i });
   add(it.intro + '\n');
-  const lines = qs.map((q, i) => [q, cur.ans[i]]).filter(([q, v]) => !q.big && filled(v));
+  // 自由に書いた答えも、人数や時間などの条件と同じ所に並べる。長い文章や改行のある文章は、見出しを付けて条件のすぐ下に置く
+  const isLong = (q, v) => q.big && filled(v) && (v.trim().includes('\n') || v.trim().length > 100);
+  const rows = qs.map((q, i) => ({ q, i, v: cur.ans[i] })).filter(({ q, v }) => q.big || filled(v));
+  const lines = rows.filter(({ q, v }) => !isLong(q, v));
   if (lines.length) add('\n');
-  for (const [q, v] of lines) { add(`・${q.k}：`); add(show(v), 1, qs.indexOf(q)); add('\n'); }
+  for (const { q, i, v } of lines) {
+    add(`・${q.k}：`);
+    if (filled(v)) add(show(v), 1, i); else add('このあと伝えます。まず質問してください。');
+    add('\n');
+  }
+  for (const { q, i, v } of rows.filter(({ q, v }) => isLong(q, v))) { add(`\n【${q.k}】\n`); add(show(v), 1, i); add('\n'); }
   add('\n【お願い】\n');
   it.rules.forEach(r => add(`・${r}\n`));
   const a = cur.ans[qs.length];
   add('・'); add(ASK_TEXT[a] || ASK_TEXT['おまかせ'], !!a && a !== 'おまかせ'); add('\n');
   add(`・${NO_GUESS}`);
-  qs.forEach((q, i) => {
-    if (!q.big) return;
-    add(`\n\n【${q.k}】\n`);
-    if (filled(cur.ans[i])) add(show(cur.ans[i]), 1, i); else add('このあと伝えます。まず質問してください。');
-  });
   return out;
 }
 const promptText = () => build().map(x => x.t).join('');
@@ -319,7 +322,7 @@ function slip() {
   // チェックは1つずつ出す。全部付いたら1行に縮め、押すと開いて見直せる
   const box = el('section', { class: 'checks' });
   const ul = el('ul', { id: 'check-list' });
-  const num = el('span', {});
+  const num = el('span', { class: 'left' });
   const undo = el('button', { class: 'step-back', type: 'button', on: { click: () => {
     if (busy) return;
     const i = now() - 1; cur.checks = cur.checks.filter(x => x !== i); sync(); lay(); boxes[i].querySelector('input').focus({ preventScroll: true });
@@ -333,7 +336,6 @@ function slip() {
     box.classList.toggle('all', n < 0);
     box.classList.toggle('fold', n < 0 && fold);
     boxes.forEach((b, i) => { b.classList.toggle('now', i === n); b.querySelector('input').checked = cur.checks.includes(i); });
-    num.textContent = `${n + 1}/${list.length}`;
     undo.hidden = n < 1;
     bar.setAttribute('aria-expanded', String(!fold));
     bar.replaceChildren(bad >= 0 ? `${list.length}つチェック済み` : '確認できました', el('span', {}, fold ? '見直す' : '閉じる'));
@@ -353,6 +355,7 @@ function slip() {
   };
   const sync = () => {
     const left = list.length - cur.checks.length, open = left === 0 && bad < 0;
+    if (left) num.textContent = `あと${left}つ`;
     btn.classList.toggle('main', open);
     btn.style.setProperty('--p', `${cur.checks.length / list.length * 100}%`);
     btn.textContent = open ? '頼み文をコピー' : bad >= 0 ? 'ピンクの文字を確認する' : `あと${left}つチェックでコピー`;
